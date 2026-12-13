@@ -17,3 +17,24 @@ class User(db.Model):
     def to_dict(self):
         return {"id": self.id, "username": self.username}
 
+class Note(db.Model):
+
+    __tablename__ = "notes"
+
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String, nullable=False)
+    content = db.Column(db.String, nullable=False)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+
+
+    user = db.relationship(
+        "User", backref=db.backref("notes", cascade="all, delete-orphan")
+    )
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "title": self.title,
+            "content": self.content,
+            "user_id": self.user_id,
+        }
